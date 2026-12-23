@@ -208,7 +208,7 @@
         <section class="flex-1 flex flex-col relative bg-slate-50 overflow-hidden">
             
             <!-- Mobile Toggle -->
-            <button onclick="toggleSidebar()" class="md:hidden absolute top-4 left-4 z-30 bg-white p-2 rounded-lg border border-slate-200 text-slate-600 shadow-md">
+            <button onclick="toggleSidebar()" aria-label="Open or close the menu" class="md:hidden absolute top-4 left-4 z-30 bg-white p-2 rounded-lg border border-slate-200 text-slate-600 shadow-md">
                 <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
 
@@ -216,7 +216,7 @@
             <div id="main-canvas-view" class="flex-1 flex flex-col h-full relative">
                 
                 <!-- Comparison Grid View (Visible only when Compare Tab Active) -->
-                <div id="comparison-grid-view" class="hidden absolute inset-0 bg-slate-50 z-20 overflow-y-auto p-8">
+                <div id="comparison-grid-view" tabindex="0" role="region" aria-label="Comparison of traces" class="hidden absolute inset-0 bg-slate-50 z-20 overflow-y-auto p-8">
                      <h2 class="text-2xl font-bold text-slate-900 mb-6">Pathology Comparison</h2>
                      <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="comparison-grid-container">
                          <!-- Large static graphs injected here -->
@@ -247,7 +247,7 @@
                     <!-- Readout Tiles -->
                     <div class="w-full mt-4 grid grid-cols-2 md:grid-cols-4 gap-3 z-10 shrink-0">
                         <!-- R Time -->
-                        <div id="card-r" class="glass-panel p-3 rounded-lg border-l-4 border-blue-500 cursor-pointer hover:-translate-y-1 transition-transform relative overflow-hidden group" onclick="showInfo('r')">
+                        <div id="card-r" class="glass-panel p-3 rounded-lg border-l-4 border-blue-500 cursor-pointer hover:-translate-y-1 transition-transform relative overflow-hidden group" onclick="showInfo('r')" role="button" tabindex="0">
                             <div class="absolute inset-0 bg-blue-50 opacity-0 group-hover:opacity-50 transition-opacity"></div>
                             <div class="relative z-10">
                                 <div class="text-[10px] font-bold text-slate-400 uppercase mb-1">Reaction Time</div>
@@ -259,7 +259,7 @@
                         </div>
                         
                         <!-- Alpha -->
-                        <div id="card-k" class="glass-panel p-3 rounded-lg border-l-4 border-yellow-500 cursor-pointer hover:-translate-y-1 transition-transform relative overflow-hidden group" onclick="showInfo('k')">
+                        <div id="card-k" class="glass-panel p-3 rounded-lg border-l-4 border-yellow-500 cursor-pointer hover:-translate-y-1 transition-transform relative overflow-hidden group" onclick="showInfo('k')" role="button" tabindex="0">
                             <div class="absolute inset-0 bg-yellow-50 opacity-0 group-hover:opacity-50 transition-opacity"></div>
                             <div class="relative z-10">
                                 <div class="text-[10px] font-bold text-slate-400 uppercase mb-1">Angle / Kinetics</div>
@@ -271,7 +271,7 @@
                         </div>
 
                         <!-- MA -->
-                        <div id="card-ma" class="glass-panel p-3 rounded-lg border-l-4 border-orange-500 cursor-pointer hover:-translate-y-1 transition-transform relative overflow-hidden group" onclick="showInfo('ma')">
+                        <div id="card-ma" class="glass-panel p-3 rounded-lg border-l-4 border-orange-500 cursor-pointer hover:-translate-y-1 transition-transform relative overflow-hidden group" onclick="showInfo('ma')" role="button" tabindex="0">
                             <div class="absolute inset-0 bg-orange-50 opacity-0 group-hover:opacity-50 transition-opacity"></div>
                             <div class="relative z-10">
                                 <div class="text-[10px] font-bold text-slate-400 uppercase mb-1">Max Amplitude</div>
@@ -283,7 +283,7 @@
                         </div>
 
                         <!-- LY30 -->
-                        <div id="card-ly30" class="glass-panel p-3 rounded-lg border-l-4 border-red-500 cursor-pointer hover:-translate-y-1 transition-transform relative overflow-hidden group" onclick="showInfo('ly30')">
+                        <div id="card-ly30" class="glass-panel p-3 rounded-lg border-l-4 border-red-500 cursor-pointer hover:-translate-y-1 transition-transform relative overflow-hidden group" onclick="showInfo('ly30')" role="button" tabindex="0">
                             <div class="absolute inset-0 bg-red-50 opacity-0 group-hover:opacity-50 transition-opacity"></div>
                             <div class="relative z-10">
                                 <div class="text-[10px] font-bold text-slate-400 uppercase mb-1">Lysis at 30m</div>
@@ -385,7 +385,7 @@
             
             <!-- Info Drawer (Pop-up) -->
             <div id="infoDrawer" class="bg-white border-t border-slate-200 p-6 transform translate-y-full transition-transform duration-300 absolute bottom-0 left-0 right-0 z-40 shadow-[0_-10px_40px_rgba(0,0,0,0.1)]">
-                <button onclick="closeInfo()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 bg-slate-100 p-1 rounded-full">
+                <button onclick="closeInfo()" aria-label="Close" class="absolute top-4 right-4 text-slate-600 hover:text-slate-700 bg-slate-100 p-1 rounded-full">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
                 <div id="infoContent" class="max-w-5xl mx-auto">
@@ -1208,5 +1208,7 @@
             document.getElementById(`learn-${id}`).scrollIntoView({ behavior: 'smooth' });
         }
     </script>
+<script>/* Accessibility: Enter and Space activate items marked role="button" that are not real buttons */
+document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="button"]:not(button)')){e.preventDefault();e.target.click();}});</script>
 </body>
 </html>
