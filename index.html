@@ -71,6 +71,10 @@
         }
     </style>
     <link rel="stylesheet" href="tailwind.bundle.css">
+    <style>
+        /* On phones the menu button sits at the top-left of this panel; keep headings clear of it. */
+        @media (max-width: 767px) { #comparison-grid-view { padding-top: 4.5rem; } }
+    </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
 
